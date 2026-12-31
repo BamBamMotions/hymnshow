@@ -30,7 +30,7 @@ function startServer() {
     const u = req.url.split('?')[0];
     if (u === '/') { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }); return res.end(SHELL); }
     if (u === '/app') { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }); return res.end(appHtml); }
-    if (u === '/ping') { res.writeHead(200); return res.end('hymnshow'); }
+    if (u === '/ping') { res.writeHead(200, { 'Content-Type': 'text/plain' }); return res.end('hymnshow'); }
     res.writeHead(404); res.end();
   });
   return new Promise((resolve, reject) => { server.once('error', reject); server.listen(PORT, HOST, () => resolve(server)); });
